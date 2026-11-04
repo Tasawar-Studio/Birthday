@@ -14,7 +14,6 @@
   <meta property="og:description" content="A special birthday surprise is waiting for you... Open to discover something beautiful! ✨">
   <meta property="og:url" content="https://tasawar-studio.github.io/Birthday/sidra/">
 
-  <!-- Preview Image — 1200x630 JPG shown in WhatsApp -->
   <meta property="og:image" content="https://raw.githubusercontent.com/Tasawar-Studio/Birthday/main/sidra/preview.jpg">
   <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/Tasawar-Studio/Birthday/main/sidra/preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -22,7 +21,6 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Happy Birthday Sidra ♡">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@TasawarStudio">
   <meta name="twitter:title" content="Happy Birthday Sidra ♡">
@@ -33,6 +31,15 @@
   <meta name="theme-color" content="#1a0b1f">
 
   <link rel="icon" href="https://raw.githubusercontent.com/Tasawar-Studio/Birthday/main/sidra/preview.jpg" type="image/jpeg">
+
+  <!-- ========== GOOGLE ANALYTICS ========== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KE8XXEE81Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KE8XXEE81Y');
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -244,6 +251,40 @@
       margin-top: 12px;
       min-height: 16px;
       position: relative;
+    }
+
+    /* Studio credit on lock screen */
+    .lock-credit {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      z-index: 2;
+    }
+
+    .lock-credit a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.82);
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      font-weight: 500;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .lock-credit a:hover {
+      opacity: 0.75;
+      color: #ffd6e8;
+    }
+
+    .lock-credit img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.85;
     }
 
     .timer-finished-msg {
@@ -932,6 +973,14 @@
         <p>✨ Your special surprise is ready ✨</p>
         <button class="lock-btn" onclick="revealBirthday()">Open Your Surprise ♡</button>
       </div>
+
+      <!-- Studio credit on lock screen -->
+      <div class="lock-credit">
+        <a href="https://tasawar-studio.github.io/" target="_blank" rel="noopener">
+          <img src="https://raw.githubusercontent.com/Tasawar-Studio/tasawar-studio.github.io/main/logo.ico" alt="TΛSΛWΛR Studio" />
+          <span>Created by TΛSΛWΛR Studio</span>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -1165,8 +1214,19 @@
 
     </section>
 
+    <!-- ========== FOOTER WITH TΛSΛWΛR WORDMARK ========== -->
     <footer>
-      Made with ♡ — A little surprise for Sidra
+      <div style="margin-bottom: 14px;">
+        <a href="https://tasawar-studio.github.io/" target="_blank" rel="noopener"
+           style="display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-family:'Poppins',sans-serif; font-size:13px; letter-spacing:1px; transition:opacity .25s;"
+           onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+          <img src="https://raw.githubusercontent.com/Tasawar-Studio/tasawar-studio.github.io/main/logo.ico"
+               alt="TΛSΛWΛR Studio"
+               style="width:26px; height:26px; object-fit:contain; filter:brightness(0) invert(1);" />
+          <span style="font-weight:600;">Created by TΛSΛWΛR Studio</span>
+        </a>
+      </div>
+      <div>Made with ♡ — A little surprise for Sidra</div>
     </footer>
 
   </div><!-- end mainContent -->
@@ -1246,6 +1306,14 @@
         mainContent.classList.add("visible");
         initDecorations();
         if (timerInterval) clearInterval(timerInterval);
+
+        // Google Analytics event — track unlock
+        if (typeof gtag === 'function') {
+          gtag('event', 'birthday_unlocked', {
+            event_category: 'engagement',
+            event_label: 'Sidra Birthday 2026'
+          });
+        }
       };
 
       // ========== START ==========
@@ -1265,6 +1333,13 @@
         const msg = document.getElementById("birthdayMessage");
         msg.style.display = "block";
         msg.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        if (typeof gtag === 'function') {
+          gtag('event', 'birthday_wish_opened', {
+            event_category: 'engagement',
+            event_label: 'Sidra Birthday 2026'
+          });
+        }
       };
 
       // ========== DECORATIONS ==========
