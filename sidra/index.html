@@ -7,19 +7,35 @@
   <title>Happy Birthday Sidra ♡</title>
   <meta name="description" content="A little birthday surprise made just for Sidra — 18 November 2026.">
 
-  <!-- Social Media Preview -->
+  <!-- ========== WHATSAPP / SOCIAL MEDIA PREVIEW ========== -->
+  <!-- WhatsApp uses Open Graph (og) tags -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Happy Birthday Sidra">
   <meta property="og:title" content="Happy Birthday Sidra ♡">
-  <meta property="og:description" content="A special birthday surprise for Sidra. Open to discover something beautiful!">
+  <meta property="og:description" content="A special birthday surprise is waiting for you... Open to discover something beautiful! ✨">
   <meta property="og:url" content="https://tasawar-studio.github.io/Birthday/sidra/">
+  
+  <!-- Preview Image — this is the 1200x630 birthday image shown in WhatsApp -->
   <meta property="og:image" content="https://raw.githubusercontent.com/Tasawar-Studio/Birthday/main/sidra/sidra%20privew.png">
+  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/Tasawar-Studio/Birthday/main/sidra/sidra%20privew.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Happy Birthday Sidra">
+  <meta property="og:image:alt" content="Happy Birthday Sidra ♡">
+
+  <!-- Twitter Card (also used by some WhatsApp versions) -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@TasawarStudio">
   <meta name="twitter:title" content="Happy Birthday Sidra ♡">
-  <meta name="twitter:description" content="A special birthday surprise for Sidra.">
+  <meta name="twitter:description" content="A special birthday surprise is waiting for you... Open to discover something beautiful! ✨">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/Tasawar-Studio/Birthday/main/sidra/sidra%20privew.png">
+  <meta name="twitter:image:alt" content="Happy Birthday Sidra ♡">
+
+  <!-- Theme color for mobile browsers -->
+  <meta name="theme-color" content="#1a0b1f">
+
+  <!-- Favicon (optional, shows in browser tab) -->
+  <link rel="icon" href="https://raw.githubusercontent.com/Tasawar-Studio/Birthday/main/sidra/sidra%20privew.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -65,6 +81,218 @@
       z-index: -1;
     }
 
+    /* ========== PASSWORD + TIMER LOCK SCREEN ========== */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 5, 12, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #lockScreen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      padding: 40px 28px;
+      border: 1px solid rgba(255, 200, 230, 0.4);
+      border-radius: 24px;
+      background: rgba(30, 12, 25, 0.88);
+      box-shadow: 0 20px 70px rgba(255, 105, 180, 0.25), inset 0 1px 0 rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lock-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 180, 220, 0.12), transparent 60%);
+      pointer-events: none;
+    }
+
+    .lock-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+      animation: softFloat 3.5s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    .lock-box h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 46px;
+      font-weight: 400;
+      margin-bottom: 6px;
+      background: linear-gradient(120deg, #ffe1f0, #ffb6d9, #ffd700, #ff9ecf);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 5s linear infinite;
+      position: relative;
+    }
+
+    .lock-sub {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #f5dce5;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    /* Countdown inside lock screen */
+    .lock-countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .lock-time-box {
+      min-width: 62px;
+      padding: 10px 8px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .lock-time-box span {
+      display: block;
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffe1f0;
+    }
+
+    .lock-time-box small {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      color: #ffcce0;
+    }
+
+    .lock-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,180,220,0.6), transparent);
+      margin: 0 auto 22px;
+      position: relative;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      text-align: center;
+      outline: none;
+      font-family: inherit;
+      font-size: 15px;
+      margin-bottom: 14px;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .lock-input:focus {
+      border-color: #ff9ecf;
+      box-shadow: 0 0 20px rgba(255, 158, 207, 0.3);
+    }
+
+    .lock-input::placeholder {
+      color: #e8cbd5;
+    }
+
+    .lock-btn {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.5);
+      background: linear-gradient(135deg, rgba(255, 190, 210, 0.35), rgba(255, 215, 0, 0.2));
+      color: white;
+      padding: 14px 24px;
+      border-radius: 30px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+      backdrop-filter: blur(5px);
+      position: relative;
+    }
+
+    .lock-btn:hover {
+      background: #e98ca9;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+    }
+
+    #error {
+      color: #ffb6c7;
+      font-size: 12px;
+      margin-top: 12px;
+      min-height: 16px;
+      position: relative;
+    }
+
+    /* ========== TIMER FINISHED MESSAGE ========== */
+    .timer-finished-msg {
+      display: none;
+      text-align: center;
+      position: relative;
+      padding: 10px 0;
+    }
+
+    .timer-finished-msg h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px;
+      color: #ffd6e8;
+      margin-bottom: 8px;
+      background: linear-gradient(120deg, #ffe1f0, #ffb6d9, #ffd700);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 4s linear infinite;
+    }
+
+    .timer-finished-msg p {
+      font-size: 13px;
+      color: #f5dce5;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* ========== MAIN BIRTHDAY PAGE (hidden until unlock) ========== */
+    #mainContent {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+
+    #mainContent.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
     .page {
       min-height: 100vh;
       display: flex;
@@ -78,7 +306,6 @@
       width: 100%;
       max-width: 700px;
       padding: 30px 15px;
-      animation: appear 1.5s ease;
     }
 
     .small-heading {
@@ -118,35 +345,6 @@
       text-shadow: 0 2px 10px #000;
     }
 
-    .countdown {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin: 30px 0;
-      flex-wrap: wrap;
-    }
-
-    .time-box {
-      min-width: 75px;
-      padding: 13px 10px;
-      border: 1px solid rgba(255,255,255,0.55);
-      border-radius: 13px;
-      background: rgba(25,10,20,0.45);
-      backdrop-filter: blur(3px);
-    }
-
-    .time-box span {
-      display: block;
-      font-size: 28px;
-      font-weight: 600;
-    }
-
-    .time-box small {
-      font-size: 10px;
-      letter-spacing: 2px;
-      color: #ffdce6;
-    }
-
     button {
       border: 1px solid rgba(255,255,255,0.7);
       background: rgba(255, 190, 210, 0.2);
@@ -177,89 +375,444 @@
       animation: appear 1s ease;
     }
 
-    /* Password screen */
-    .lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background: rgba(10,5,12,0.58);
-      backdrop-filter: blur(2px);
-    }
-
-    .lock-box {
-      width: 100%;
-      max-width: 370px;
-      text-align: center;
-      padding: 35px 25px;
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 22px;
-      background: rgba(30,12,25,0.82);
-      box-shadow: 0 15px 60px rgba(0,0,0,0.3);
-    }
-
-    .lock-icon {
-      font-size: 42px;
-      margin-bottom: 15px;
-    }
-
-    .lock-box h2 {
-      font-family: 'Great Vibes', cursive;
-      font-size: 43px;
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
-
-    .lock-box p {
-      font-size: 12px;
-      color: #f5dce5;
-      margin-bottom: 20px;
-    }
-
-    .lock-box input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid rgba(255,255,255,0.4);
-      border-radius: 10px;
-      background: rgba(255,255,255,0.1);
-      color: white;
-      text-align: center;
-      outline: none;
-      font-family: inherit;
-      margin-bottom: 15px;
-    }
-
-    .lock-box input::placeholder {
-      color: #e8cbd5;
-    }
-
-    #error {
-      color: #ffb6c7;
-      font-size: 12px;
-      margin-top: 12px;
-    }
-
     footer {
       position: relative;
       text-align: center;
-      padding: 15px;
+      padding: 25px 15px;
       font-size: 11px;
       color: #fff;
       text-shadow: 0 2px 8px #000;
+      background: #100b12;
     }
 
+    /* ========== SHARED SECTION STYLES ========== */
+    .section {
+      position: relative;
+      min-height: 100vh;
+      padding: 80px 20px;
+      text-align: center;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(45px, 9vw, 80px);
+      font-weight: 400;
+      background: linear-gradient(120deg, #ffe1f0, #ffb6d9, #ffd700, #ff9ecf, #ffe1f0);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 6s linear infinite, softFloat 7s ease-in-out infinite;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 25px rgba(255, 150, 200, 0.6));
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #ffd6e8;
+      margin-bottom: 40px;
+      text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .deco-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* ========== SECTION 1: CELEBRATION ========== */
+    #celebrationSection {
+      background: linear-gradient(180deg, #1a0b1f 0%, #2d1038 50%, #1a0b1f 100%);
+    }
+
+    .cake-container {
+      position: relative;
+      margin: 20px auto 40px;
+      animation: cakeBounce 4s ease-in-out infinite;
+      filter: drop-shadow(0 15px 40px rgba(255, 105, 180, 0.35));
+      z-index: 2;
+    }
+
+    .cake-svg {
+      width: clamp(160px, 35vw, 260px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .flame {
+      animation: flicker 0.7s ease-in-out infinite alternate;
+      transform-origin: center bottom;
+    }
+
+    .flame:nth-child(2) { animation-delay: 0.15s; }
+    .flame:nth-child(3) { animation-delay: 0.3s; }
+
+    .wish-card {
+      max-width: 600px;
+      margin: 0 auto 50px;
+      padding: 40px 30px;
+      background: linear-gradient(160deg, #fff5fb 0%, #ffe4f2 30%, #fff0f7 60%, #ffe8f4 100%);
+      border-radius: 28px;
+      box-shadow: 0 30px 80px rgba(255, 105, 180, 0.4), 0 0 0 4px rgba(255, 215, 0, 0.25);
+      text-align: center;
+      color: #4a1030;
+      position: relative;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      z-index: 2;
+    }
+
+    .wish-card::before {
+      content: '♡';
+      font-size: 2.6rem;
+      color: #ff6fb0;
+      display: block;
+      margin-bottom: 10px;
+      animation: heartBeat 2s ease-in-out infinite;
+      text-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+    }
+
+    .wish-card h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(32px, 6vw, 48px);
+      color: #c2185b;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .wish-divider {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ffb6d9, #ffd700, #ffb6d9, transparent);
+      margin: 0 auto 25px;
+      border-radius: 2px;
+    }
+
+    .wish-card p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #5c1a38;
+      margin-bottom: 15px;
+    }
+
+    .wish-card .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #d81b60;
+      margin-top: 15px;
+    }
+
+    /* ========== SECTION 2: MEMORIES TIMELINE ========== */
+    #memoriesSection {
+      background: linear-gradient(180deg, #1a0b1f 0%, #2a0e35 50%, #1a0b1f 100%);
+    }
+
+    .timeline {
+      max-width: 650px;
+      width: 100%;
+      margin: 20px auto;
+      position: relative;
+      z-index: 2;
+      text-align: left;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, #ffb6d9, #ffd700, #ffb6d9, transparent);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 60px;
+      margin-bottom: 30px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 14px;
+      top: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffb6d9, #ffd700);
+      box-shadow: 0 0 15px rgba(255, 180, 220, 0.7), 0 0 30px rgba(255, 215, 0, 0.3);
+      animation: heartBeat 2.5s ease-in-out infinite;
+    }
+
+    .timeline-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 200, 230, 0.25);
+      border-radius: 16px;
+      padding: 18px 20px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .timeline-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 8px 30px rgba(255, 105, 180, 0.25);
+    }
+
+    .timeline-card h4 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 26px;
+      color: #ffb6d9;
+      margin-bottom: 6px;
+      font-weight: 400;
+    }
+
+    .timeline-card p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #f5e6ff;
+      opacity: 0.9;
+    }
+
+    /* ========== SECTION 3: FINAL WISH ========== */
+    #finalSection {
+      background: linear-gradient(180deg, #1a0b1f 0%, #2a0e35 40%, #1a0b1f 100%);
+    }
+
+    .final-card {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 45px 30px;
+      background: linear-gradient(160deg, rgba(255, 245, 251, 0.95) 0%, rgba(255, 228, 242, 0.95) 50%, rgba(255, 240, 247, 0.95) 100%);
+      border-radius: 30px;
+      box-shadow: 0 30px 80px rgba(255, 105, 180, 0.45), 0 0 0 4px rgba(255, 215, 0, 0.25);
+      text-align: center;
+      color: #4a1030;
+      position: relative;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      z-index: 2;
+    }
+
+    .final-card::before {
+      content: '✨';
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 10px;
+      animation: softFloat 3s ease-in-out infinite;
+    }
+
+    .final-card h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(34px, 6.5vw, 52px);
+      color: #c2185b;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .final-card p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #5c1a38;
+      margin-bottom: 15px;
+    }
+
+    .final-card .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 30px;
+      color: #d81b60;
+      margin-top: 20px;
+    }
+
+    .final-hearts {
+      font-size: 24px;
+      letter-spacing: 8px;
+      margin-top: 20px;
+      color: #ff6fb0;
+    }
+
+    .final-hearts span {
+      display: inline-block;
+      animation: heartBeat 2s ease-in-out infinite;
+    }
+
+    .final-hearts span:nth-child(2) { animation-delay: 0.3s; }
+    .final-hearts span:nth-child(3) { animation-delay: 0.6s; }
+    .final-hearts span:nth-child(4) { animation-delay: 0.9s; }
+    .final-hearts span:nth-child(5) { animation-delay: 1.2s; }
+
+    /* ========== SHARED DECORATIONS ========== */
+    .balloon {
+      position: absolute;
+      bottom: -180px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      opacity: 0.75;
+      animation: floatUpBalloon linear infinite;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.18));
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .balloon::before {
+      content: '';
+      position: absolute;
+      bottom: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+    }
+
+    .floating-heart, .floating-flower {
+      position: absolute;
+      bottom: -60px;
+      opacity: 0;
+      animation: floatUpHeart linear infinite;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .floating-heart {
+      color: #ff7eb3;
+      filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.7));
+    }
+
+    .floating-flower {
+      filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.6));
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9), 0 0 20px 4px rgba(255, 200, 230, 0.6);
+      animation: twinkleStar 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 18px;
+      opacity: 0.9;
+      animation: confettiFall linear infinite;
+      pointer-events: none;
+      border-radius: 2px;
+      will-change: transform;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #ffd6e8;
+      text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+      animation: bounceDown 2s ease-in-out infinite;
+      z-index: 2;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint::after {
+      content: '↓';
+      display: block;
+      font-size: 20px;
+      margin-top: 5px;
+    }
+
+    /* ========== KEYFRAMES ========== */
     @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.25); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+      60% { transform: scale(1); }
+    }
+
+    @keyframes cakeBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes flicker {
+      0% { transform: scaleY(1) scaleX(1) translateY(0); opacity: 1; }
+      25% { transform: scaleY(1.1) scaleX(0.9) translateY(-1px); opacity: 0.9; }
+      50% { transform: scaleY(0.85) scaleX(1.1) translateY(1px); opacity: 1; }
+      75% { transform: scaleY(1.05) scaleX(0.95) translateY(-1px); opacity: 0.85; }
+      100% { transform: scaleY(1) scaleX(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes floatUpBalloon {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); }
+      100% { transform: translateY(-120vh) translateX(40px) rotate(20deg); }
+    }
+
+    @keyframes floatUpHeart {
+      0% { transform: translateY(0) translateX(0) scale(0.8) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.7; }
+      100% { transform: translateY(-120vh) translateX(-30px) scale(1.3) rotate(25deg); opacity: 0; }
+    }
+
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.3; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(120vh) rotate(720deg); opacity: 0.6; }
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
     }
 
     @media(max-width: 500px) {
@@ -271,12 +824,57 @@
         font-size: 13px;
       }
 
-      .time-box {
-        min-width: 65px;
+      .wish-card, .final-card {
+        padding: 30px 20px;
+        border-radius: 22px;
       }
 
-      .time-box span {
-        font-size: 23px;
+      .section {
+        padding: 60px 15px;
+      }
+
+      .timeline::before {
+        left: 14px;
+      }
+
+      .timeline-item {
+        padding-left: 45px;
+      }
+
+      .timeline-dot {
+        left: 6px;
+        width: 16px;
+        height: 16px;
+      }
+
+      .timeline-card h4 {
+        font-size: 22px;
+      }
+
+      .lock-box {
+        padding: 30px 20px;
+        border-radius: 20px;
+      }
+
+      .lock-box h2 {
+        font-size: 38px;
+      }
+
+      .lock-time-box {
+        min-width: 55px;
+        padding: 8px 6px;
+      }
+
+      .lock-time-box span {
+        font-size: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -293,138 +891,523 @@
 
   <div class="overlay"></div>
 
-  <!-- Password Lock -->
-  <div class="lock-screen" id="lockScreen">
+  <!-- ========== PASSWORD + TIMER LOCK SCREEN ========== -->
+  <div id="lockScreen">
     <div class="lock-box">
       <div class="lock-icon">🔒</div>
       <h2>A Little Surprise</h2>
-      <p>Someone special has made something for you ♡</p>
+      <p class="lock-sub">Someone special has made something for you ♡</p>
 
-      <input
-        type="password"
-        id="password"
-        placeholder="Enter your secret password"
-        onkeydown="if(event.key === 'Enter') unlock()"
-      >
-
-      <button onclick="unlock()">Unlock Surprise ♡</button>
-      <div id="error"></div>
-    </div>
-  </div>
-
-  <!-- Birthday Content -->
-  <main class="page">
-    <div class="content">
-
-      <div class="small-heading">A special day for someone special</div>
-
-      <h1>Happy Birthday<br>Sidra <span class="heart">♡</span></h1>
-
-      <div class="date">18 NOVEMBER 2026</div>
-
-      <p class="message">
-        Some people make the world a little more beautiful
-        just by being in it. Today is all about celebrating you.
-        May your life always be filled with happiness,
-        beautiful memories and endless smiles. ♡
-      </p>
-
-      <div class="countdown" id="countdown">
-        <div class="time-box">
-          <span id="days">00</span>
+      <!-- Countdown -->
+      <div class="lock-countdown" id="lockCountdown">
+        <div class="lock-time-box">
+          <span id="lockDays">00</span>
           <small>DAYS</small>
         </div>
-
-        <div class="time-box">
-          <span id="hours">00</span>
+        <div class="lock-time-box">
+          <span id="lockHours">00</span>
           <small>HOURS</small>
         </div>
-
-        <div class="time-box">
-          <span id="minutes">00</span>
+        <div class="lock-time-box">
+          <span id="lockMinutes">00</span>
           <small>MINUTES</small>
         </div>
-
-        <div class="time-box">
-          <span id="seconds">00</span>
+        <div class="lock-time-box">
+          <span id="lockSeconds">00</span>
           <small>SECONDS</small>
         </div>
       </div>
 
-      <button onclick="showWish()">Open Your Birthday Wish ✨</button>
+      <div class="lock-divider"></div>
 
-      <div id="birthdayMessage">
-        Happy Birthday, Sidra! 🎂💗
-        <br>
-        May every new chapter of your life bring you
-        more happiness, success and beautiful moments.
-        Keep smiling and keep shining.
-        <br>
-        <span style="font-size:22px;">You deserve the best! ♡</span>
+      <!-- Password input -->
+      <div id="passwordSection">
+        <input
+          type="password"
+          class="lock-input"
+          id="password"
+          placeholder="Enter your secret password"
+          onkeydown="if(event.key === 'Enter') unlock()"
+        >
+        <button class="lock-btn" onclick="unlock()">Unlock Surprise ♡</button>
+        <div id="error"></div>
       </div>
 
+      <!-- Timer finished message -->
+      <div class="timer-finished-msg" id="timerFinishedMsg">
+        <h3>The wait is over!</h3>
+        <p>✨ Your special surprise is ready ✨</p>
+        <button class="lock-btn" onclick="revealBirthday()">Open Your Surprise ♡</button>
+      </div>
     </div>
-  </main>
+  </div>
 
-  <footer>
-    Made with ♡ — A little surprise for Sidra
-  </footer>
+  <!-- ========== MAIN CONTENT (hidden until unlocked) ========== -->
+  <div id="mainContent">
+
+    <!-- ========== MAIN HAPPY BIRTHDAY PAGE ========== -->
+    <main class="page">
+      <div class="content">
+
+        <div class="small-heading">A special day for someone special</div>
+
+        <h1>Happy Birthday<br>Sidra <span class="heart">♡</span></h1>
+
+        <div class="date">18 NOVEMBER 2026</div>
+
+        <p class="message">
+          Some people make the world a little more beautiful
+          just by being in it. Today is all about celebrating you.
+          May your life always be filled with happiness,
+          beautiful memories and endless smiles. ♡
+        </p>
+
+        <button onclick="showWish()">Open Your Birthday Wish ✨</button>
+
+        <div id="birthdayMessage">
+          Happy Birthday, Sidra! 🎂💗
+          <br>
+          May every new chapter of your life bring you
+          more happiness, success and beautiful moments.
+          Keep smiling and keep shining.
+          <br>
+          <span style="font-size:22px;">You deserve the best! ♡</span>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ========== SECTION 1: CELEBRATION ========== -->
+    <section class="section" id="celebrationSection">
+
+      <div class="deco-layer" data-deco="full"></div>
+
+      <div class="scroll-hint">Scroll for more magic</div>
+
+      <h2>Happy 18th Birthday Sidra ♡</h2>
+      <p class="section-sub">✨ A beautiful new chapter begins ✨</p>
+
+      <!-- Birthday Cake -->
+      <div class="cake-container" aria-label="Birthday cake with glowing candles">
+        <svg class="cake-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cakeGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#ffb6d9;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#ff8fc7;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#e06a9e;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="cakeGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#fff0f7;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#ffd6e8;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="frostingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#fff5fb;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#ffd6e8;stop-opacity:1" />
+            </linearGradient>
+            <radialGradient id="flameGrad" cx="50%" cy="80%" r="60%">
+              <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+              <stop offset="30%" style="stop-color:#fff4b0;stop-opacity:1" />
+              <stop offset="70%" style="stop-color:#ffb347;stop-opacity:0.95" />
+              <stop offset="100%" style="stop-color:#ff6b00;stop-opacity:0.6" />
+            </radialGradient>
+            <filter id="glowFilter" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <ellipse cx="100" cy="178" rx="75" ry="10" fill="rgba(255,215,0,0.25)" stroke="rgba(255,215,0,0.4)" stroke-width="1.5"/>
+
+          <rect x="38" y="128" width="124" height="48" rx="10" fill="url(#cakeGrad1)" stroke="rgba(200,80,140,0.5)" stroke-width="1.5"/>
+          <path d="M38 138 Q48 148 58 138 Q68 148 78 138 Q88 148 98 138 Q108 148 118 138 Q128 148 138 138 Q148 148 158 138 L162 128 L38 128 Z" fill="url(#frostingGrad)" opacity="0.95"/>
+
+          <rect x="50" y="92" width="100" height="40" rx="9" fill="url(#cakeGrad2)" stroke="rgba(200,80,140,0.35)" stroke-width="1.5"/>
+          <path d="M50 100 Q60 110 70 100 Q80 110 90 100 Q100 110 110 100 Q120 110 130 100 Q140 110 150 100 L150 92 L50 92 Z" fill="#fff5fb" opacity="0.9"/>
+
+          <circle cx="70" cy="112" r="3" fill="#ffd700" opacity="0.9"/>
+          <circle cx="100" cy="108" r="3.5" fill="#ff6fb0" opacity="0.9"/>
+          <circle cx="130" cy="112" r="3" fill="#ffd700" opacity="0.9"/>
+          <circle cx="85" cy="122" r="2.5" fill="#ffb6d9" opacity="0.9"/>
+          <circle cx="115" cy="122" r="2.5" fill="#ffb6d9" opacity="0.9"/>
+
+          <rect x="65" y="62" width="70" height="32" rx="8" fill="url(#cakeGrad1)" stroke="rgba(200,80,140,0.4)" stroke-width="1.5"/>
+          <path d="M65 70 Q75 80 85 70 Q95 80 105 70 Q115 80 125 70 Q135 80 135 70 L135 62 L65 62 Z" fill="url(#frostingGrad)" opacity="0.95"/>
+
+          <path d="M75 80 Q80 75 85 80 Q90 85 95 80" stroke="#ffd700" stroke-width="1.8" fill="none" opacity="0.7" stroke-linecap="round"/>
+          <path d="M105 80 Q110 75 115 80 Q120 85 125 80" stroke="#ffd700" stroke-width="1.8" fill="none" opacity="0.7" stroke-linecap="round"/>
+
+          <rect x="80" y="38" width="7" height="26" rx="3" fill="#ff8fc7" stroke="#e06a9e" stroke-width="0.8"/>
+          <rect x="96.5" y="38" width="7" height="26" rx="3" fill="#ffd700" stroke="#e6b800" stroke-width="0.8"/>
+          <rect x="113" y="38" width="7" height="26" rx="3" fill="#ff8fc7" stroke="#e06a9e" stroke-width="0.8"/>
+
+          <line x1="80" y1="48" x2="87" y2="48" stroke="#fff" stroke-width="1.2" opacity="0.6"/>
+          <line x1="96.5" y1="48" x2="103.5" y2="48" stroke="#fff" stroke-width="1.2" opacity="0.6"/>
+          <line x1="113" y1="48" x2="120" y2="48" stroke="#fff" stroke-width="1.2" opacity="0.6"/>
+
+          <g filter="url(#glowFilter)">
+            <ellipse class="flame" cx="83.5" cy="32" rx="5" ry="9" fill="url(#flameGrad)"/>
+            <ellipse class="flame" cx="100" cy="30" rx="5.5" ry="10" fill="url(#flameGrad)"/>
+            <ellipse class="flame" cx="116.5" cy="32" rx="5" ry="9" fill="url(#flameGrad)"/>
+          </g>
+
+          <ellipse cx="83.5" cy="34" rx="2.2" ry="4.5" fill="#fff" opacity="0.9"/>
+          <ellipse cx="100" cy="32" rx="2.5" ry="5" fill="#fff" opacity="0.9"/>
+          <ellipse cx="116.5" cy="34" rx="2.2" ry="4.5" fill="#fff" opacity="0.9"/>
+
+          <line x1="83.5" y1="42" x2="83.5" y2="38" stroke="#333" stroke-width="1.2"/>
+          <line x1="100" y1="42" x2="100" y2="38" stroke="#333" stroke-width="1.2"/>
+          <line x1="116.5" y1="42" x2="116.5" y2="38" stroke="#333" stroke-width="1.2"/>
+
+          <rect x="72" y="58" width="4" height="2" rx="1" fill="#ffd700" opacity="0.8" transform="rotate(30 74 59)"/>
+          <rect x="88" y="56" width="4" height="2" rx="1" fill="#ffd700" opacity="0.8" transform="rotate(-20 90 57)"/>
+          <rect x="108" y="58" width="4" height="2" rx="1" fill="#ffd700" opacity="0.8" transform="rotate(45 110 59)"/>
+          <rect x="122" y="57" width="4" height="2" rx="1" fill="#ffd700" opacity="0.8" transform="rotate(-15 124 58)"/>
+        </svg>
+      </div>
+
+      <!-- Special Birthday Wish Card -->
+      <div class="wish-card">
+        <h3>Dearest Sidra,</h3>
+        <div class="wish-divider"></div>
+        <p>
+          Happy 18th Birthday, my beautiful Sidra! ♡ Today the world celebrates the day an angel was born — and I celebrate the light you bring into every life you touch.
+        </p>
+        <p>
+          Eighteen years of grace, laughter, and kindness. You are stepping into a new chapter, and I wish you a life overflowing with happiness that never fades, success that knows no bounds, and love that surrounds you always.
+        </p>
+        <p>
+          May every dream you hold close find its way to reality. May you create memories so beautiful that even time stops to admire them. You deserve the entire universe and all the magic it holds.
+        </p>
+        <p>
+          Keep shining, keep smiling, and never forget how truly extraordinary you are. This is your year, your moment, your beautiful beginning. ✨
+        </p>
+        <p class="signature">With all my love ♡</p>
+      </div>
+
+    </section>
+
+    <!-- ========== SECTION 2: MEMORIES TIMELINE ========== -->
+    <section class="section" id="memoriesSection">
+
+      <div class="deco-layer" data-deco="hearts"></div>
+
+      <h2>Beautiful Memories</h2>
+      <p class="section-sub">Moments that made us smile</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <h4>The Day You Arrived</h4>
+            <p>The world became a little brighter, a little kinder, and a whole lot more beautiful. A star was born. ✨</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <h4>Childhood Wonders</h4>
+            <p>Little footsteps, big dreams, endless laughter. Every moment a precious memory that still makes us smile. 🌸</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <h4>Growing Beautifully</h4>
+            <p>With every passing year, you bloomed into someone truly extraordinary — kind, strong, and full of light. 💗</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <h4>Dreams Taking Flight</h4>
+            <p>Watching you chase your dreams has been the most beautiful sight. Keep reaching for the stars. 🌟</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <h4>Today — 18 & Shining</h4>
+            <p>Eighteen years of pure magic. A new chapter begins, and the best is yet to come. Happy Birthday, Sidra! 🎂</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========== SECTION 3: FINAL WISH ========== -->
+    <section class="section" id="finalSection">
+
+      <div class="deco-layer" data-deco="full"></div>
+
+      <h2>One Last Wish</h2>
+      <p class="section-sub">From my heart to yours</p>
+
+      <div class="final-card">
+        <h3>Happy Birthday, Sidra! 🎂</h3>
+        <p>
+          As you blow out your candles and make a wish, remember that you are loved more than words can say. You are a blessing to everyone who knows you.
+        </p>
+        <p>
+          May this year bring you adventures that make your heart race, laughter that makes your cheeks hurt, and love that makes your soul feel at home.
+        </p>
+        <p>
+          Here's to 18 years of you — and to a lifetime of beautiful moments still to come. 🥂✨
+        </p>
+        <p class="signature">Forever & always, with love ♡</p>
+        <div class="final-hearts">
+          <span>♡</span>
+          <span>♡</span>
+          <span>♡</span>
+          <span>♡</span>
+          <span>♡</span>
+        </div>
+      </div>
+
+    </section>
+
+    <footer>
+      Made with ♡ — A little surprise for Sidra
+    </footer>
+
+  </div><!-- end mainContent -->
 
   <script>
-    // Password protection
-    function unlock() {
-      const enteredPassword =
-        document.getElementById("password").value;
+    (function () {
+      'use strict';
 
-      if (enteredPassword === "sidra18") {
-        document.getElementById("lockScreen").style.display = "none";
+      // ========== CONFIGURATION ==========
+      const BIRTHDAY_TS = new Date("2026-11-18T00:00:00+05:00").getTime();
+      const PASSWORD = "sidra18";
+
+      // ========== DOM ==========
+      const lockScreen = document.getElementById("lockScreen");
+      const mainContent = document.getElementById("mainContent");
+      const passwordSection = document.getElementById("passwordSection");
+      const timerFinishedMsg = document.getElementById("timerFinishedMsg");
+      const lockCountdown = document.getElementById("lockCountdown");
+      const errorEl = document.getElementById("error");
+
+      let timerInterval = null;
+      let timerDone = false;
+      let passwordDone = false;
+
+      // ========== PASSWORD ==========
+      window.unlock = function () {
+        const entered = document.getElementById("password").value;
+        if (entered === PASSWORD) {
+          errorEl.textContent = "";
+          passwordDone = true;
+          tryReveal();
+        } else {
+          errorEl.textContent = "Incorrect password. Try again!";
+        }
+      };
+
+      // ========== TIMER ==========
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function updateTimer() {
+        if (timerDone) return;
+
+        const now = Date.now();
+        const remaining = BIRTHDAY_TS - now;
+
+        if (remaining <= 0) {
+          timerDone = true;
+          if (timerInterval) clearInterval(timerInterval);
+          lockCountdown.style.display = "none";
+          passwordSection.style.display = "none";
+          timerFinishedMsg.style.display = "block";
+          return;
+        }
+
+        const totalSeconds = Math.floor(remaining / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        document.getElementById("lockDays").textContent = pad(days);
+        document.getElementById("lockHours").textContent = pad(hours);
+        document.getElementById("lockMinutes").textContent = pad(minutes);
+        document.getElementById("lockSeconds").textContent = pad(seconds);
+      }
+
+      // ========== REVEAL LOGIC ==========
+      function tryReveal() {
+        if (passwordDone || timerDone) {
+          revealBirthday();
+        }
+      }
+
+      window.revealBirthday = function () {
+        if (mainContent.classList.contains("visible")) return;
+        lockScreen.classList.add("hidden");
+        mainContent.classList.add("visible");
+        initDecorations();
+        if (timerInterval) clearInterval(timerInterval);
+      };
+
+      // ========== START ==========
+      if (Date.now() >= BIRTHDAY_TS) {
+        timerDone = true;
+        lockCountdown.style.display = "none";
+        passwordSection.style.display = "none";
+        timerFinishedMsg.style.display = "block";
+        setTimeout(revealBirthday, 400);
       } else {
-        document.getElementById("error").textContent =
-          "Incorrect password. Try again!";
-      }
-    }
-
-    // Birthday countdown
-    const birthday = new Date("2026-11-18T00:00:00").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = birthday - now;
-
-      if (distance <= 0) {
-        document.getElementById("countdown").innerHTML =
-          "<h2>It's Your Birthday! 🎂</h2>";
-        return;
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 1000);
       }
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-      );
-      const minutes = Math.floor(
-        (distance % (1000 * 60 * 60)) / (1000 * 60)
-      );
-      const seconds = Math.floor(
-        (distance % (1000 * 60)) / 1000
-      );
+      // ========== BIRTHDAY WISH ==========
+      window.showWish = function () {
+        const msg = document.getElementById("birthdayMessage");
+        msg.style.display = "block";
+        msg.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
 
-      document.getElementById("days").textContent = days;
-      document.getElementById("hours").textContent = hours;
-      document.getElementById("minutes").textContent = minutes;
-      document.getElementById("seconds").textContent = seconds;
-    }
+      // ========== DECORATIONS ==========
+      let decorationsInitialized = false;
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
+      }
 
-    // Birthday wish
-    function showWish() {
-      document.getElementById("birthdayMessage").style.display = "block";
-      document.getElementById("birthdayMessage").scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
-    }
+      function createBalloons(layer) {
+        const colors = [
+          'radial-gradient(circle at 35% 25%, #ffd1e8, #ff6fb0)',
+          'radial-gradient(circle at 35% 25%, #ffe4b5, #ffb347)',
+          'radial-gradient(circle at 35% 25%, #e0c3fc, #9b59b6)',
+          'radial-gradient(circle at 35% 25%, #fff0f7, #ffb6d9)',
+          'radial-gradient(circle at 35% 25%, #ffd6e8, #ff4d94)',
+          'radial-gradient(circle at 35% 25%, #f9e7b3, #ffd700)'
+        ];
+        for (let i = 0; i < 8; i++) {
+          const balloon = document.createElement('div');
+          balloon.className = 'balloon';
+          balloon.style.left = rand(2, 94) + '%';
+          balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+          balloon.style.animationDuration = rand(10, 22) + 's';
+          balloon.style.animationDelay = rand(0, 14) + 's';
+          const w = rand(28, 55);
+          balloon.style.width = w + 'px';
+          balloon.style.height = (w * 1.3) + 'px';
+          layer.appendChild(balloon);
+        }
+      }
+
+      function createHeartsAndFlowers(layer, count) {
+        const symbols = ['♡', '❤', '💗', '💖', '🌸', '🌺', '🌷', '✿'];
+        const n = count || 18;
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement('div');
+          const isFlower = Math.random() > 0.55;
+          el.className = isFlower ? 'floating-flower' : 'floating-heart';
+          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          el.style.left = rand(2, 96) + '%';
+          el.style.fontSize = rand(14, 32) + 'px';
+          el.style.animationDuration = rand(11, 22) + 's';
+          el.style.animationDelay = rand(0, 15) + 's';
+          if (isFlower) {
+            el.style.color = ['#ffd700', '#ffb6d9', '#ff9ecf', '#e0c3fc'][Math.floor(Math.random() * 4)];
+          }
+          layer.appendChild(el);
+        }
+      }
+
+      function createStars(layer) {
+        for (let i = 0; i < 30; i++) {
+          const star = document.createElement('div');
+          star.className = 'star';
+          star.style.left = rand(2, 98) + '%';
+          star.style.top = rand(2, 90) + '%';
+          star.style.animationDelay = rand(0, 4) + 's';
+          star.style.animationDuration = rand(2.5, 5) + 's';
+          star.style.width = rand(2, 5) + 'px';
+          star.style.height = star.style.width;
+          layer.appendChild(star);
+        }
+      }
+
+      function createConfetti(layer) {
+        const colors = ['#ff6fb0', '#ffd700', '#e0c3fc', '#ffb6d9', '#fff5fb', '#ff8fc7', '#f9e7b3'];
+        for (let i = 0; i < 30; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = rand(0, 100) + '%';
+          piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.animationDuration = rand(5, 11) + 's';
+          piece.style.animationDelay = rand(0, 9) + 's';
+          piece.style.width = rand(5, 12) + 'px';
+          piece.style.height = rand(8, 18) + 'px';
+          piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+          piece.style.transform = 'rotate(' + rand(0, 360) + 'deg)';
+          layer.appendChild(piece);
+        }
+      }
+
+      function initDecorations() {
+        if (decorationsInitialized) return;
+        decorationsInitialized = true;
+
+        document.querySelectorAll('.deco-layer').forEach(function (layer) {
+          const type = layer.getAttribute('data-deco');
+          if (type === 'full') {
+            createBalloons(layer);
+            createHeartsAndFlowers(layer, 20);
+            createStars(layer);
+            createConfetti(layer);
+          } else if (type === 'hearts') {
+            createBalloons(layer);
+            createHeartsAndFlowers(layer, 28);
+            createStars(layer);
+          }
+        });
+
+        setInterval(function () {
+          document.querySelectorAll('.deco-layer').forEach(function (layer) {
+            if (layer.children.length < 30) {
+              const type = layer.getAttribute('data-deco');
+              if (type === 'full' || type === 'hearts') {
+                createHeartsAndFlowers(layer, 8);
+                createStars(layer);
+                if (type === 'full') {
+                  createBalloons(layer);
+                  createConfetti(layer);
+                }
+              }
+            }
+          });
+        }, 10000);
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+              }
+            });
+          }, { threshold: 0.05 });
+
+          document.querySelectorAll('.section').forEach(function (section) {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+            observer.observe(section);
+          });
+        }
+      }
+
+    })();
   </script>
 
 </body>
