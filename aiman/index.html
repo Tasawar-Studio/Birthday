@@ -72,6 +72,44 @@
       pointer-events: none;
     }
 
+    /* ========== MUSIC BUTTON ========== */
+    #musicBtn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 2000;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 200, 230, 0.55);
+      background: rgba(30, 12, 25, 0.78);
+      color: #ffd6e8;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 105, 180, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, background 0.25s ease;
+      padding: 0;
+    }
+
+    #musicBtn:hover {
+      transform: scale(1.1);
+      background: rgba(233, 140, 169, 0.85);
+    }
+
+    #musicBtn.playing {
+      animation: musicPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 158, 207, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(255, 158, 207, 0); }
+    }
+
     /* ========== PASSWORD + TIMER LOCK SCREEN ========== */
     #lockScreen {
       position: fixed;
@@ -323,12 +361,47 @@
       justify-content: center;
       text-align: center;
       padding: 30px 18px;
+      position: relative;
+      background-color: #100b12;
+      overflow: hidden;
+    }
+
+    /* Blurred full-screen ambient backdrop */
+    .page::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background-image: url('https://raw.githubusercontent.com/Tasawar-Studio/Birthday/main/aiman/aiman.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(22px) brightness(0.45);
+      transform: scale(1.1);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Full uncropped portrait image centered */
+    .page::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://raw.githubusercontent.com/Tasawar-Studio/Birthday/main/aiman/aiman.jpeg');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+      pointer-events: none;
     }
 
     .content {
       width: 100%;
       max-width: 700px;
       padding: 30px 15px;
+      position: relative;
+      z-index: 2;
+      background: radial-gradient(circle at center, rgba(16, 11, 18, 0.55), rgba(16, 11, 18, 0.2));
+      border-radius: 24px;
     }
 
     .small-heading {
@@ -337,6 +410,7 @@
       text-transform: uppercase;
       color: #ffe1e9;
       margin-bottom: 15px;
+      text-shadow: 0 2px 10px #000;
     }
 
     h1 {
@@ -345,7 +419,7 @@
       font-weight: 400;
       line-height: 1.2;
       color: #fff;
-      text-shadow: 0 4px 25px rgba(0,0,0,0.8);
+      text-shadow: 0 4px 25px rgba(0,0,0,0.9);
     }
 
     .heart {
@@ -357,6 +431,7 @@
       font-size: 14px;
       letter-spacing: 4px;
       color: #fff0f4;
+      text-shadow: 0 2px 10px #000;
     }
 
     .message {
@@ -903,6 +978,15 @@
 
   <div class="overlay"></div>
 
+  <!-- ========== BACKGROUND MUSIC ========== -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=happy-birthday-112195.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn" onclick="toggleMusic()" title="Play / Pause Birthday Music" aria-label="Toggle Birthday Music">
+    🔇
+  </button>
+
   <!-- ========== PASSWORD + TIMER LOCK SCREEN ========== -->
   <div id="lockScreen">
     <div class="lock-box">
@@ -1004,7 +1088,7 @@
 
       <div class="scroll-hint">Scroll for more magic</div>
 
-      <h2>Happy 18th Birthday Aiman Imran ♡</h2>
+      <h2>Happy 20th Birthday Aiman Imran ♡</h2>
       <p class="section-sub">✨ A beautiful new chapter begins ✨</p>
 
       <!-- Birthday Cake -->
@@ -1093,10 +1177,10 @@
         <h3>Dearest Aiman Imran,</h3>
         <div class="wish-divider"></div>
         <p>
-          Happy 18th Birthday, my beautiful Aiman Imran! ♡ Today the world celebrates the day an angel was born — and I celebrate the light you bring into every life you touch.
+          Happy 20th Birthday, my beautiful Aiman Imran! ♡ Today the world celebrates the day an angel was born — and I celebrate the light you bring into every life you touch.
         </p>
         <p>
-          Eighteen years of grace, laughter, and kindness. You are stepping into a new chapter, and I wish you a life overflowing with happiness that never fades, success that knows no bounds, and love that surrounds you always.
+          Twenty years of grace, laughter, and kindness. You are stepping into a new chapter, and I wish you a life overflowing with happiness that never fades, success that knows no bounds, and love that surrounds you always.
         </p>
         <p>
           May every dream you hold close find its way to reality. May you create memories so beautiful that even time stops to admire them. You deserve the entire universe and all the magic it holds.
@@ -1153,8 +1237,8 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
-            <h4>Today — 18 & Shining</h4>
-            <p>Eighteen years of pure magic. A new chapter begins, and the best is yet to come. Happy Birthday, Aiman Imran! 🎂</p>
+            <h4>Today — 20 & Shining</h4>
+            <p>Twenty years of pure magic. A new chapter begins, and the best is yet to come. Happy Birthday, Aiman Imran! 🎂</p>
           </div>
         </div>
       </div>
@@ -1178,7 +1262,7 @@
           May this year bring you adventures that make your heart race, laughter that makes your cheeks hurt, and love that makes your soul feel at home.
         </p>
         <p>
-          Here's to 18 years of you — and to a lifetime of beautiful moments still to come. 🥂✨
+          Here's to 20 years of you — and to a lifetime of beautiful moments still to come. 🥂✨
         </p>
         <p class="signature">Forever & always, with love ♡</p>
         <div class="final-hearts">
@@ -1224,10 +1308,49 @@
       const timerFinishedMsg = document.getElementById("timerFinishedMsg");
       const lockCountdown = document.getElementById("lockCountdown");
       const errorEl = document.getElementById("error");
+      const bgMusic = document.getElementById("bgMusic");
+      const musicBtn = document.getElementById("musicBtn");
 
       let timerInterval = null;
       let timerDone = false;
       let passwordDone = false;
+      let musicPlaying = false;
+
+      // ========== BACKGROUND MUSIC ==========
+      bgMusic.volume = 0.55;
+
+      window.toggleMusic = function () {
+        if (musicPlaying) {
+          bgMusic.pause();
+          musicPlaying = false;
+          musicBtn.textContent = "🔇";
+          musicBtn.classList.remove("playing");
+        } else {
+          bgMusic.play().then(function () {
+            musicPlaying = true;
+            musicBtn.textContent = "🎵";
+            musicBtn.classList.add("playing");
+          }).catch(function () {
+            musicPlaying = false;
+            musicBtn.textContent = "🔇";
+            musicBtn.classList.remove("playing");
+          });
+        }
+      };
+
+      function startMusic() {
+        if (musicPlaying) return;
+        bgMusic.play().then(function () {
+          musicPlaying = true;
+          musicBtn.textContent = "🎵";
+          musicBtn.classList.add("playing");
+        }).catch(function () {
+          // Browser blocked autoplay — user can tap the music button
+          musicPlaying = false;
+          musicBtn.textContent = "🔇";
+          musicBtn.classList.remove("playing");
+        });
+      }
 
       // ========== PASSWORD ==========
       window.unlock = function () {
@@ -1235,6 +1358,7 @@
         if (entered === PASSWORD) {
           errorEl.textContent = "";
           passwordDone = true;
+          startMusic();
           tryReveal();
         } else {
           errorEl.textContent = "Incorrect password. Try again!";
@@ -1282,6 +1406,7 @@
         if (mainContent.classList.contains("visible")) return;
         lockScreen.classList.add("hidden");
         mainContent.classList.add("visible");
+        startMusic();
         initDecorations();
         if (timerInterval) clearInterval(timerInterval);
 
