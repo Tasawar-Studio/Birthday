@@ -72,19 +72,19 @@
       pointer-events: none;
     }
 
-    /* ========== MUSIC BUTTON ========== */
+    /* ========== MUSIC / SOUND BUTTON ========== */
     #musicBtn {
       position: fixed;
       top: 16px;
       right: 16px;
       z-index: 2000;
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: 1px solid rgba(255, 200, 230, 0.55);
       background: rgba(30, 12, 25, 0.78);
       color: #ffd6e8;
-      font-size: 20px;
+      font-size: 21px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -983,7 +983,7 @@
     <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=happy-birthday-112195.mp3" type="audio/mpeg">
   </audio>
 
-  <button id="musicBtn" onclick="toggleMusic()" title="Play / Pause Birthday Music" aria-label="Toggle Birthday Music">
+  <button id="musicBtn" onclick="toggleMusic()" title="Play / Pause Birthday Music & Voice" aria-label="Toggle Birthday Music">
     🔇
   </button>
 
@@ -1315,41 +1315,84 @@
       let timerDone = false;
       let passwordDone = false;
       let musicPlaying = false;
+      let voiceDone = false;
 
       // ========== BACKGROUND MUSIC ==========
-      bgMusic.volume = 0.55;
+      bgMusic.volume = 0.45;
+
+      function updateMusicBtn() {
+        if (musicPlaying) {
+          musicBtn.textContent = "🎵";
+          musicBtn.classList.add("playing");
+        } else {
+          musicBtn.textContent = "🔇";
+          musicBtn.classList.remove("playing");
+        }
+      }
 
       window.toggleMusic = function () {
         if (musicPlaying) {
           bgMusic.pause();
+          if ("speechSynthesis" in window) speechSynthesis.cancel();
           musicPlaying = false;
-          musicBtn.textContent = "🔇";
-          musicBtn.classList.remove("playing");
+          updateMusicBtn();
         } else {
           bgMusic.play().then(function () {
             musicPlaying = true;
-            musicBtn.textContent = "🎵";
-            musicBtn.classList.add("playing");
+            updateMusicBtn();
           }).catch(function () {
             musicPlaying = false;
-            musicBtn.textContent = "🔇";
-            musicBtn.classList.remove("playing");
+            updateMusicBtn();
           });
         }
       };
 
-      function startMusic() {
-        if (musicPlaying) return;
-        bgMusic.play().then(function () {
-          musicPlaying = true;
-          musicBtn.textContent = "🎵";
-          musicBtn.classList.add("playing");
-        }).catch(function () {
-          // Browser blocked autoplay — user can tap the music button
-          musicPlaying = false;
-          musicBtn.textContent = "🔇";
-          musicBtn.classList.remove("playing");
-        });
+      // ========== ENGLISH VOICE BIRTHDAY WISH ==========
+      function speakBirthdayWish() {
+        if (voiceDone) return;
+        if (!("speechSynthesis" in window)) return;
+        voiceDone = true;
+
+        try {
+          speechSynthesis.cancel();
+
+          const msg = new SpeechSynthesisUtterance(
+            "Happy Birthday Aiman! Happy Birthday to you, Aiman Imran. Happy Birthday to you!"
+          );
+          msg.lang = "en-US";
+          msg.rate = 0.9;
+          msg.pitch = 1.1;
+          msg.volume = 1;
+
+          // Try to pick a female English voice if available
+          const voices = speechSynthesis.getVoices();
+          const preferred = voices.find(function (v) {
+            return v.lang && v.lang.toLowerCase().indexOf("en") === 0 &&
+                   /female|zira|samantha|google us english|susan|karen/i.test(v.name);
+          }) || voices.find(function (v) {
+            return v.lang && v.lang.toLowerCase().indexOf("en") === 0;
+          });
+
+          if (preferred) msg.voice = preferred;
+
+          speechSynthesis.speak(msg);
+        } catch (e) {
+          // ignore speech errors
+        }
+      }
+
+      function startMusicAndVoice() {
+        if (!musicPlaying) {
+          bgMusic.play().then(function () {
+            musicPlaying = true;
+            updateMusicBtn();
+          }).catch(function () {
+            musicPlaying = false;
+            updateMusicBtn();
+          });
+        }
+        // Slight delay so the music starts first, then the voice wish
+        setTimeout(speakBirthdayWish, 700);
       }
 
       // ========== PASSWORD ==========
@@ -1358,7 +1401,7 @@
         if (entered === PASSWORD) {
           errorEl.textContent = "";
           passwordDone = true;
-          startMusic();
+          startMusicAndVoice();
           tryReveal();
         } else {
           errorEl.textContent = "Incorrect password. Try again!";
@@ -1380,6 +1423,7 @@
           lockCountdown.style.display = "none";
           passwordSection.style.display = "none";
           timerFinishedMsg.style.display = "block";
+          startMusicAndVoice();
           return;
         }
 
@@ -1406,7 +1450,7 @@
         if (mainContent.classList.contains("visible")) return;
         lockScreen.classList.add("hidden");
         mainContent.classList.add("visible");
-        startMusic();
+        startMusicAndVoice();
         initDecorations();
         if (timerInterval) clearInterval(timerInterval);
 
@@ -1429,6 +1473,13 @@
       } else {
         updateTimer();
         timerInterval = setInterval(updateTimer, 1000);
+      }
+
+      // Preload voices for speech synthesis
+      if ("speechSynthesis" in window) {
+        speechSynthesis.onvoiceschanged = function () {
+          // triggers voice list load
+        };
       }
 
       // ========== BIRTHDAY WISH ==========
